@@ -1,5 +1,5 @@
-const CACHE = 'club-medina-pool-v2';
-const FILES = ['./', './index.html', './manifest.json'];
+const CACHE = 'club-medina-pool-v2-icon';
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
   self.skipWaiting();

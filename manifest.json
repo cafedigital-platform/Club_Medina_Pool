@@ -1,10 +1,24 @@
 {
-  "name": "CLUB MEDINA POOL",
-  "short_name": "MEDINA POOL",
+  "name": "Pool Scoreboard",
+  "short_name": "Pool Score",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101414",
   "theme_color": "#101414",
-  "description": "CLUB MEDINA POOL — Billiards match scoreboard"
+  "description": "Pool Scoreboard \u2014 Billiards match scoreboard",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
