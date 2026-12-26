@@ -1,0 +1,9 @@
+{
+  "name": "Billiards Challenge Scorekeeper",
+  "short_name": "Billiards Score",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#0b1117",
+  "description": "Offline billiards match scorekeeper"
+}

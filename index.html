@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1117"><meta name="description" content="Billiards daily challenge match scorekeeper">
+<link rel="manifest" href="manifest.json">
+<title>Billiards Scorekeeper</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#0b1117;color:#f4f6f8;font-family:Arial,Helvetica,sans-serif}
+main{max-width:720px;margin:auto}.head{text-align:center;color:#d6b46c;padding:15px}.head h1{font-size:25px;margin:8px}.head p{color:#aab6c2;margin:0}
+.card{background:#111b24;border:1px solid #293846;border-radius:16px;padding:16px;margin:14px 0}
+.players,.scores{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.player{padding:15px 8px;text-align:center;border:1px solid;border-radius:12px}.one{background:#101d2b;border-color:#27609a}.two{background:#28141b;border-color:#8e3345}
+.tag{color:#aab6c2;font-size:13px}input{width:100%;margin:8px 0;padding:10px;background:#0a1219;color:white;border:1px solid #344656;border-radius:8px;text-align:center;font:inherit}
+.name{font-size:20px;font-weight:bold}.vs{font-size:25px;color:#28b45b;font-weight:bold}.scorearea{margin-top:16px;border:1px solid #293846;border-radius:12px;padding:14px}
+.title{text-align:center;color:#d6b46c;font-weight:bold;margin:8px}.score{text-align:center;font-size:50px;font-weight:bold;background:#0a1219;border:1px solid;border-radius:12px;padding:8px}.blue{border-color:#27609a}.red{border-color:#8e3345}
+.controls{display:flex;justify-content:center;gap:8px;margin-top:8px}button{background:#17232d;color:white;border:1px solid #344656;border-radius:9px;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}.controls button{width:45px;font-size:20px}
+.racebox{text-align:center;color:#aab6c2}.racebox input{max-width:75px;font-size:18px;font-weight:bold;color:#d6b46c}.save{width:100%;margin-top:16px;background:#187b39;border-color:#35b85b;font-size:17px}.msg{text-align:center;color:#d6b46c;min-height:25px;margin:12px}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{padding:10px 4px;border-bottom:1px solid #293846}th{color:#aab6c2;font-size:13px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}.installhint{text-align:center;color:#aab6c2;font-size:13px;line-height:1.5}
+@media(max-width:420px){body{padding:8px}.card{padding:10px}.players{gap:5px}.name{font-size:17px}.score{font-size:40px}}
+</style>
+</head>
+<body><main>
+<header class="head"><div style="font-size:38px">🎱</div><h1>Billiards Challenge</h1><p>Match Scorekeeper</p></header>
+<section class="card">
+<div class="players">
+<div class="player one"><div class="tag">PLAYER 1</div><input id="n1" value="Player 1" aria-label="Player 1 name"><div class="name" id="d1">Player 1</div></div>
+<div class="vs">VS</div>
+<div class="player two"><div class="tag">PLAYER 2</div><input id="n2" value="Player 2" aria-label="Player 2 name"><div class="name" id="d2">Player 2</div></div>
+</div>
+<div class="scorearea"><div class="title">✏️ MATCH SCORE</div><div class="scores">
+<div><div class="score blue" id="s1">0</div><div class="controls"><button onclick="add(1,1)" aria-label="Add point to player 1">+</button><button onclick="add(1,-1)" aria-label="Remove point from player 1">−</button></div>
+<div class="racebox">RACE TO<br><input id="race" type="number" min="1" max="99" value="5"><br><button onclick="setRace()">Set</button></div>
+<div><div class="score red" id="s2">0</div><div class="controls"><button onclick="add(2,1)" aria-label="Add point to player 2">+</button><button onclick="add(2,-1)" aria-label="Remove point from player 2">−</button></div>
+</div><button class="save" onclick="save()">💾 SAVE MATCH RESULT</button><div class="msg" id="msg"></div></div>
+</section>
+<section class="card"><div class="title">📋 MATCH HISTORY</div><table><thead><tr><th>#</th><th>PLAYER 1</th><th>SCORE</th><th>RACE</th><th>PLAYER 2</th><th>WINNER</th></tr></thead><tbody id="hist"><tr><td colspan="6">No matches saved yet</td></tr></tbody></table>
+<div class="actions"><button onclick="fresh()">NEW MATCH / RESET</button><button onclick="clearHist()">CLEAR HISTORY</button></div>
+</section><p class="installhint">Auto-saves on this device and browser. For app-like installation, open this page from a secure website in Chrome and choose “Add to Home screen”.</p>
+</main>
+<script>
+let a=0,b=0,history=[],race=5;const E=id=>document.getElementById(id);const KEY='billiards_scorekeeper_en_v1';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({a,b,history,race,n1:E('n1').value,n2:E('n2').value}))}catch(e){E('msg').textContent='Could not save in this browser.'}}
+function restore(){try{let d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){a=Number(d.a)||0;b=Number(d.b)||0;history=Array.isArray(d.history)?d.history:[];race=Number(d.race)||5;if(d.n1!==undefined)E('n1').value=d.n1;if(d.n2!==undefined)E('n2').value=d.n2;E('race').value=race}}catch(e){}}
+function sync(){E('s1').textContent=a;E('s2').textContent=b;E('d1').textContent=E('n1').value||'Player 1';E('d2').textContent=E('n2').value||'Player 2';persist()}
+E('n1').oninput=sync;E('n2').oninput=sync;
+function add(p,v){if(p===1)a=Math.max(0,a+v);else b=Math.max(0,b+v);sync();E('msg').textContent=(a>=race||b>=race)?'Race target reached — save the result!':''}
+function setRace(){let r=parseInt(E('race').value,10);if(!Number.isInteger(r)||r<1||r>99){E('msg').textContent='Enter a number from 1 to 99.';return}race=r;persist();E('msg').textContent='Match format set to Race to '+race;if(a>=race||b>=race)E('msg').textContent+=' — target already reached.'}
+function save(){if(a===b){E('msg').textContent='Scores are tied. Please enter a winner.';return}let n1=E('n1').value.trim()||'Player 1',n2=E('n2').value.trim()||'Player 2',win=a>b?n1:n2;history.unshift({n1,n2,score:a+' - '+b,win,race,date:new Date().toLocaleString()});persist();draw();E('msg').textContent='Result saved. Winner: '+win}
+function draw(){persist();E('hist').innerHTML=history.length?history.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.n1)}</td><td><b>${x.score}</b></td><td>Race to ${x.race}</td><td>${esc(x.n2)}</td><td style="color:#d6b46c">${esc(x.win)}</td></tr>`).join(''):'<tr><td colspan="6">No matches saved yet</td></tr>'}
+function fresh(){a=0;b=0;sync();E('msg').textContent='New match ready. Change player names if needed.'}
+function clearHist(){if(confirm('Are you sure you want to clear match history?')){history=[];draw();persist();E('msg').textContent='Match history cleared.'}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+restore();sync();draw();
+</script></body></html>
