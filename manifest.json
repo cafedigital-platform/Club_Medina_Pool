@@ -1,9 +1,10 @@
 {
-  "name": "Billiards Challenge Scorekeeper",
-  "short_name": "Billiards Score",
-  "start_url": "./index.html",
+  "name": "CLUB MEDINA POOL",
+  "short_name": "MEDINA POOL",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1117",
-  "theme_color": "#0b1117",
-  "description": "Offline billiards match scorekeeper"
+  "background_color": "#101414",
+  "theme_color": "#101414",
+  "description": "CLUB MEDINA POOL — Billiards match scoreboard"
 }
